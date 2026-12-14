@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+const docs = ['General information', 'Affiliation letter', 'Safety certificates', 'Fee structure', 'Academic calendar', 'Teacher details', 'Results of the last three years', 'Infrastructure details'];
+---
+<Base title="Mandatory public disclosure">
+  <PageHead title="Mandatory public disclosure" sub="Documents published by the school" />
+  <section class="section wrap"><table><tbody>{docs.map((d) => <tr><td>{d}</td><td>To be uploaded</td></tr>)}</tbody></table></section>
+</Base>

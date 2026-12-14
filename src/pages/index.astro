@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import NoticeList from '../components/NoticeList.astro';
+import school from '../data/school.json';
+import people from '../data/people.json';
+import gallery from '../data/gallery.json';
+import stages from '../data/stages.json';
+---
+<Base>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>{school.tagline}</h1>
+      <p>{school.name}, {school.city}. Admission enquiries for {school.session} are open.</p>
+      <p><a class="btn" href="/admissions">See admission process</a> <a class="btn ghost" href="/contact">Visit the school</a></p>
+    </div>
+    <div class="hero-photo"><img src="/images/school-front.jpg" alt="Main building of Nirmala Rani Vidyalaya" /></div>
+  </section>
+  <section class="section wrap row">
+    <div class="board"><div class="board-head">Notice board</div><NoticeList limit={4} /><p style="padding: 0 24px"><a href="/notices">See all notices</a></p></div>
+    <div><h2>Principal's message</h2>
+      {people.principal.photo && <img src={people.principal.photo} alt={people.principal.name} width="150" />}
+      <p>{people.principal.message}</p><strong>{people.principal.name}</strong></div>
+  </section>
+  <section class="section wrap tint"><h2>From pre-primary to higher secondary</h2>
+    <div class="stages">{stages.items.map((s, i) => <div class="stage tilt" style={`min-height:${150 + i * 25}px`}><h3>{s.name}</h3><p>{s.text}</p></div>)}</div>
+  </section>
+  <section class="section wrap"><h2>Life at our school</h2>
+    <div class="grid">{gallery.items.slice(1, 4).map((g) => <Card {...g} />)}</div>
+    <p><a href="/facilities">See all facilities</a></p>
+  </section>
+</Base>

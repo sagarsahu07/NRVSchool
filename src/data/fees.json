@@ -1,0 +1,6 @@
+{ "rows": [
+  { "level": "Pre-primary", "fee": "[Amount]" },
+  { "level": "Primary", "fee": "[Amount]" },
+  { "level": "Middle school", "fee": "[Amount]" },
+  { "level": "High and higher secondary", "fee": "[Amount]" }
+] }

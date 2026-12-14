@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Card from '../components/Card.astro';
+import gallery from '../data/gallery.json';
+---
+<Base title="Facilities">
+  <PageHead title="Facilities and gallery" sub="Campus, labs, library and events" />
+  <section class="section wrap"><div class="grid">{gallery.items.map((g) => <Card {...g} />)}</div></section>
+</Base>

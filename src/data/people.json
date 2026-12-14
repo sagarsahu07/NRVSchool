@@ -1,0 +1,8 @@
+{
+  "principal": {
+    "name": "[Principal's name]",
+    "photo": "",
+    "message": "[Principal's message: the aim of the school, what we expect from students and our promise to parents.]"
+  },
+  "teachers": [{ "name": "[Teacher name]", "subject": "[Subject]", "qualification": "[Qualification]" }]
+}

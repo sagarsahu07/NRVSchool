@@ -1,0 +1,17 @@
+{
+  "name": "Nirmala Rani Vidyalaya",
+  "type": "English Medium Higher Secondary School",
+  "city": "Bhilai, Chhattisgarh",
+  "tagline": "Learning, discipline and values on one campus",
+  "session": "[Session]",
+  "address": "[Full address], Bhilai, Chhattisgarh",
+  "phone": "[Phone number]",
+  "email": "[Email address]",
+  "officeHours": "Monday to Saturday, [Timing]",
+  "affiliation": "[Board and affiliation number]",
+  "showDisclosure": true,
+  "whatsapp": "",
+  "mapEmbedUrl": "",
+  "formAccessKey": "",
+  "links": { "facebook": "", "youtube": "" }
+}

@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import stages from '../data/stages.json';
+import people from '../data/people.json';
+---
+<Base title="Academics">
+  <PageHead title="Academics" sub="Classes, subjects and teachers" />
+  <section class="section wrap">
+    {stages.items.map((s) => <div class="row" style="border-bottom: 1px solid var(--line); padding-block: 16px"><h3>{s.name}</h3><p>{s.text}. Subjects: [List of subjects]</p></div>)}
+  </section>
+  <section class="section wrap tint"><h2>Our teachers</h2>
+    <table><thead><tr><th>Name</th><th>Subject</th><th>Qualification</th></tr></thead>
+      <tbody>{people.teachers.map((t) => <tr><td>{t.name}</td><td>{t.subject}</td><td>{t.qualification}</td></tr>)}</tbody></table>
+  </section>
+</Base>

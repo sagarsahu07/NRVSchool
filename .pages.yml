@@ -1,0 +1,51 @@
+media:
+  input: public/images
+  output: /images
+content:
+  - name: notices
+    label: Notices
+    type: collection
+    path: src/content/notices
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: string, required: true }
+      - { name: order, label: "Order (1 shows first)", type: number }
+      - { name: file, label: PDF link, type: string }
+  - name: school
+    label: School details
+    type: file
+    path: src/data/school.json
+    format: json
+    fields:
+      - { name: name, type: string }
+      - { name: type, type: string }
+      - { name: city, type: string }
+      - { name: tagline, type: string }
+      - { name: session, type: string }
+      - { name: address, type: string }
+      - { name: phone, type: string }
+      - { name: email, type: string }
+      - { name: officeHours, type: string }
+      - { name: affiliation, type: string }
+      - { name: showDisclosure, type: boolean }
+      - { name: whatsapp, type: string }
+      - { name: mapEmbedUrl, type: string }
+      - { name: formAccessKey, type: string }
+      - name: links
+        type: object
+        fields:
+          - { name: facebook, type: string }
+          - { name: youtube, type: string }
+  - name: gallery
+    label: Gallery
+    type: file
+    path: src/data/gallery.json
+    format: json
+    fields:
+      - name: items
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string }
+          - { name: image, type: image }
+          - { name: sample, label: Show "Sample image", type: boolean }

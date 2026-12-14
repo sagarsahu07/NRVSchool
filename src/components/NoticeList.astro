@@ -1,0 +1,10 @@
+---
+const { limit } = Astro.props;
+const files = import.meta.glob('../content/notices/*.md', { eager: true });
+const notices = Object.values(files).map((f: any) => f.frontmatter).sort((a, b) => a.order - b.order).slice(0, limit);
+---
+<ul class="list">
+  {notices.map((n) => (
+    <li><span>{n.date}</span><strong>{n.title}</strong>{n.file && <a href={n.file}>Download PDF</a>}</li>
+  ))}
+</ul>

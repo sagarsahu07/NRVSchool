@@ -1,0 +1,9 @@
+{ "items": [
+  { "title": "Main building", "image": "/images/school-front.jpg", "sample": false },
+  { "title": "School campus", "image": "/images/school-campus.jpg", "sample": false },
+  { "title": "Smart classroom", "image": "/images/smart-classroom.jpg", "sample": true },
+  { "title": "Science lab", "image": "/images/science-lab.jpg", "sample": true },
+  { "title": "Computer lab", "image": "/images/computer-lab.jpg", "sample": true },
+  { "title": "Library", "image": "/images/library.jpg", "sample": true },
+  { "title": "Annual function", "image": "/images/annual-function.jpg", "sample": true }
+] }

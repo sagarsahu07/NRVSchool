@@ -1,0 +1,66 @@
+---
+import '@fontsource/lexend/600.css';
+import '@fontsource/lexend/700.css';
+import '@fontsource/mukta/400.css';
+import '@fontsource/mukta/600.css';
+import '../styles/theme.css';
+import school from '../data/school.json';
+const { title, description = `${school.name}, ${school.type}, ${school.city}` } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [['/', 'Home'], ['/about', 'About'], ['/academics', 'Academics'], ['/admissions', 'Admissions'], ['/facilities', 'Facilities'], ['/notices', 'Notices'], ['/contact', 'Contact']];
+if (school.showDisclosure) nav.push(['/disclosure', 'Disclosure']);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <title>{title ? `${title} | ${school.name}` : `${school.name}, Bhilai`}</title>
+</head>
+<body>
+  <div class="topbar wrap"><span>Phone: {school.phone}</span><span>Office: {school.officeHours}</span></div>
+  <header class="masthead wrap">
+    <a class="brand" href="/"><span class="crest" aria-hidden="true">NRV</span><span><strong>{school.name}</strong><small>{school.type}, Bhilai</small></span></a>
+    <a class="btn gold" href="/admissions">Admission enquiry</a>
+  </header>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav class="menu wrap" id="menu" aria-label="Main">
+    {nav.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+  </nav>
+  <main><slot /></main>
+  <div class="strip wrap"><span>Have a question about admission?</span><a class="btn" href="/admissions">Send an enquiry</a></div>
+  <footer class="wrap">
+    <div><strong>{school.name}</strong><br />{school.address}</div>
+    <div>Phone: {school.phone}<br />Email: {school.email}</div>
+    <div>Affiliation: {school.affiliation}
+      {school.links.facebook && <><br /><a href={school.links.facebook}>Facebook</a></>}
+      {school.links.youtube && <><br /><a href={school.links.youtube}>YouTube</a></>}
+    </div>
+  </footer>
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    toggle?.addEventListener('click', () => {
+      const open = document.getElementById('menu')!.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // 3D tilt on cards (mouse only)
+      if (matchMedia('(hover: hover)').matches) {
+        document.querySelectorAll<HTMLElement>('.tilt').forEach((el) => {
+          el.addEventListener('pointermove', (e) => {
+            const r = el.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            el.style.transform = `perspective(800px) rotateX(${-y * 8}deg) rotateY(${x * 8}deg)`;
+          });
+          el.addEventListener('pointerleave', () => (el.style.transform = ''));
+        });
+      }
+      // Gentle depth on the home photo
+      const hero = document.querySelector<HTMLElement>('.hero-photo img');
+      if (hero) addEventListener('scroll', () => hero.style.setProperty('--shift', `${Math.min(scrollY * 0.04, 18)}px`), { passive: true });
+    }
+  </script>
+</body>
+</html>

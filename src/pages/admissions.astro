@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import school from '../data/school.json';
+import fees from '../data/fees.json';
+---
+<Base title="Admissions">
+  <PageHead title="Admissions" sub="Process, documents, fees and enquiry" />
+  <section class="section wrap row">
+    <div>
+      <h2>How admission works</h2>
+      <ol><li>Fill in the enquiry form</li><li>The school office calls you</li><li>Visit the school with your documents</li><li>Interaction or test, where it applies to the class</li><li>Pay the fees to confirm the seat</li></ol>
+      <details><summary>Which documents are needed?</summary><p>[Birth certificate, previous mark sheet, transfer certificate and photographs. To be confirmed by the school.]</p></details>
+      <details><summary>What are the fees?</summary><table><tbody>{fees.rows.map((r) => <tr><td>{r.level}</td><td>{r.fee}</td></tr>)}</tbody></table></details>
+    </div>
+    <form id="enquiry" action="https://api.web3forms.com/submit" method="POST" data-key={school.formAccessKey}>
+      <h2>Admission enquiry</h2>
+      <input type="hidden" name="access_key" value={school.formAccessKey} />
+      <input type="hidden" name="subject" value="New admission enquiry" />
+      <label>Child's name<input name="child_name" required /></label>
+      <label>Class for admission<input name="class" required /></label>
+      <label>Parent's mobile number<input name="mobile" type="tel" pattern="[0-9+ ]{10,15}" required /></label>
+      <button class="btn" type="submit">Send enquiry</button>
+      <p role="status" id="status"></p>
+    </form>
+  </section>
+  <script>
+    const form = document.getElementById('enquiry') as HTMLFormElement;
+    form.addEventListener('submit', (e) => {
+      if (!form.dataset.key) {
+        e.preventDefault();
+        document.getElementById('status')!.textContent = 'Demo only: your enquiry has not been sent. Please call the school office.';
+      }
+    });
+  </script>
+</Base>

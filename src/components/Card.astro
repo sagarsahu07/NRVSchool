@@ -1,0 +1,7 @@
+---
+const { title, image, sample = false } = Astro.props;
+---
+<figure class="card tilt">
+  <img src={image} alt={title} loading="lazy" />
+  <figcaption>{title}{sample && <small>Sample image</small>}</figcaption>
+</figure>

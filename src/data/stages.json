@@ -1,0 +1,6 @@
+{ "items": [
+  { "name": "Pre-primary", "text": "Learning through play" },
+  { "name": "Primary", "text": "A strong base in reading, writing and numbers" },
+  { "name": "Middle school", "text": "Science, projects and activities" },
+  { "name": "High and higher secondary", "text": "Preparation for board examinations" }
+] }
