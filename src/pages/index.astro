@@ -1,14 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import Card from '../components/Card.astro';
 import NoticeList from '../components/NoticeList.astro';
 import school from '../data/school.json';
 import people from '../data/people.json';
 import gallery from '../data/gallery.json';
 import stages from '../data/stages.json';
+import fees from '../data/fees.json';
+const docs = ['General information', 'Affiliation letter', 'Safety certificates', 'Fee structure', 'Academic calendar', 'Teacher details', 'Results of the last three years', 'Infrastructure details'];
 ---
 <Base>
-  <section class="hero">
+  <section class="hero" id="home">
     <div class="hero-text">
       <h1>{school.tagline}</h1>
       <p>{school.name}, {school.city}. Admission enquiries for {school.session} are open.</p>
@@ -16,17 +19,85 @@ import stages from '../data/stages.json';
     </div>
     <div class="hero-photo"><img src="/images/school-front.jpg" alt="Main building of Nirmala Rani Vidyalaya" /></div>
   </section>
+  <div class="screen" id="about">
+  <PageHead title="About our school" sub="Our story, vision and mission" />
   <section class="section wrap row">
-    <div class="board"><div class="board-head">Notice board</div><NoticeList limit={4} /><p style="padding: 0 24px"><a href="/notices">See all notices</a></p></div>
-    <div><h2>Principal's message</h2>
-      {people.principal.photo && <img src={people.principal.photo} alt={people.principal.name} width="150" />}
-      <p>{people.principal.message}</p><strong>{people.principal.name}</strong></div>
+    <div><h2>Our story</h2><p>[When and by whom the school was started, and how it has grown.]</p><p>[About the management or society.]</p></div>
+    <img src="/images/school-campus.jpg" alt="School campus" style="border-radius: 10px" />
   </section>
-  <section class="section wrap tint"><h2>From pre-primary to higher secondary</h2>
-    <div class="stages">{stages.items.map((s, i) => <div class="stage tilt" style={`min-height:${150 + i * 25}px`}><h3>{s.name}</h3><p>{s.text}</p></div>)}</div>
+  <section class="section wrap tint row">
+    <div><h2>Vision</h2><p>[The school's vision in two sentences.]</p></div>
+    <div><h2>Mission</h2><p>[The school's mission in two sentences.]</p></div>
   </section>
-  <section class="section wrap"><h2>Life at our school</h2>
-    <div class="grid">{gallery.items.slice(1, 4).map((g) => <Card {...g} />)}</div>
-    <p><a href="/facilities">See all facilities</a></p>
+  <section class="section wrap"><h2>Principal's message</h2>
+    {people.principal.photo && <img src={people.principal.photo} alt={people.principal.name} width="150" />}
+    <p>{people.principal.message}</p><strong>{people.principal.name}</strong>
   </section>
+  </div>
+  <div class="screen" id="academics">
+  <PageHead title="Academics" sub="Classes, subjects and teachers" />
+  <section class="section wrap"><div class="stages">{stages.items.map((s, i) => <div class="stage tilt" style={`min-height:${150 + i * 25}px`}><h3>{s.name}</h3><p>{s.text}. Subjects: [List of subjects]</p></div>)}</div></section>
+  <section class="section wrap tint"><h2>Our teachers</h2>
+    <table><thead><tr><th>Name</th><th>Subject</th><th>Qualification</th></tr></thead>
+      <tbody>{people.teachers.map((t) => <tr><td>{t.name}</td><td>{t.subject}</td><td>{t.qualification}</td></tr>)}</tbody></table>
+  </section>
+  </div>
+  <div class="screen" id="admissions">
+  <PageHead title="Admissions" sub="Process, documents, fees and enquiry" />
+  <section class="section wrap row">
+    <div>
+      <h2>How admission works</h2>
+      <ol><li>Fill in the enquiry form</li><li>The school office calls you</li><li>Visit the school with your documents</li><li>Interaction or test, where it applies to the class</li><li>Pay the fees to confirm the seat</li></ol>
+      <details><summary>Which documents are needed?</summary><p>[Birth certificate, previous mark sheet, transfer certificate and photographs. To be confirmed by the school.]</p></details>
+      <details><summary>What are the fees?</summary><table><tbody>{fees.rows.map((r) => <tr><td>{r.level}</td><td>{r.fee}</td></tr>)}</tbody></table></details>
+    </div>
+    <form id="enquiry" action="https://api.web3forms.com/submit" method="POST" data-key={school.formAccessKey}>
+      <h2>Admission enquiry</h2>
+      <input type="hidden" name="access_key" value={school.formAccessKey} />
+      <input type="hidden" name="subject" value="New admission enquiry" />
+      <label>Child's name<input name="child_name" required /></label>
+      <label>Class for admission<input name="class" required /></label>
+      <label>Parent's mobile number<input name="mobile" type="tel" pattern="[0-9+ ]{10,15}" required /></label>
+      <button class="btn" type="submit">Send enquiry</button>
+      <p role="status" id="status"></p>
+    </form>
+  </section>
+  </div>
+  <div class="screen" id="facilities">
+  <PageHead title="Facilities and gallery" sub="Campus, labs, library and events" />
+  <section class="section wrap"><div class="grid">{gallery.items.map((g) => <Card {...g} />)}</div></section>
+  </div>
+  <div class="screen" id="notices">
+  <PageHead title="Notices and results" sub="Circulars, holiday list and examination schedule" />
+  <section class="section wrap"><div class="board"><div class="board-head">Notice board</div><NoticeList /></div></section>
+  <section class="section wrap tint"><h2>Board results</h2><p>[Class-wise results of the last three years.]</p></section>
+  </div>
+  <div class="screen" id="contact">
+  <PageHead title="Contact us" sub="How to reach the school" />
+  <section class="section wrap row">
+    <div>
+      <h3>Address</h3><p>{school.address}</p>
+      <h3>Phone and email</h3><p>{school.phone}<br />{school.email}</p>
+      <h3>Office hours</h3><p>{school.officeHours}</p>
+      {school.whatsapp && <a class="btn" href={`https://wa.me/${school.whatsapp}`}>Message on WhatsApp</a>}
+    </div>
+    {school.mapEmbedUrl
+      ? <iframe src={school.mapEmbedUrl} title="School location map" height="420" style="border:0;width:100%" loading="lazy"></iframe>
+      : <div class="tint" style="min-height: 320px; display: grid; place-items: center">Map will appear here</div>}
+  </section>
+  </div>
+  {school.showDisclosure && <div class="screen" id="disclosure">
+  <PageHead title="Mandatory public disclosure" sub="Documents published by the school" />
+  <section class="section wrap"><table><tbody>{docs.map((d) => <tr><td>{d}</td><td>To be uploaded</td></tr>)}</tbody></table></section>
+  </div>}
+
+  <script>
+    const form = document.getElementById('enquiry') as HTMLFormElement;
+    form.addEventListener('submit', (e) => {
+      if (!form.dataset.key) {
+        e.preventDefault();
+        document.getElementById('status')!.textContent = 'Demo only: your enquiry has not been sent. Please call the school office.';
+      }
+    });
+  </script>
 </Base>

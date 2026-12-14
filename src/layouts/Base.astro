@@ -6,9 +6,8 @@ import '@fontsource/mukta/600.css';
 import '../styles/theme.css';
 import school from '../data/school.json';
 const { title, description = `${school.name}, ${school.type}, ${school.city}` } = Astro.props;
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const nav = [['/', 'Home'], ['/about', 'About'], ['/academics', 'Academics'], ['/admissions', 'Admissions'], ['/facilities', 'Facilities'], ['/notices', 'Notices'], ['/contact', 'Contact']];
-if (school.showDisclosure) nav.push(['/disclosure', 'Disclosure']);
+const nav = [['home', 'Home'], ['about', 'About'], ['academics', 'Academics'], ['admissions', 'Admissions'], ['facilities', 'Facilities'], ['notices', 'Notices'], ['contact', 'Contact']];
+if (school.showDisclosure) nav.push(['disclosure', 'Disclosure']);
 ---
 <!doctype html>
 <html lang="en">
@@ -21,15 +20,17 @@ if (school.showDisclosure) nav.push(['/disclosure', 'Disclosure']);
 <body>
   <div class="topbar wrap"><span>Phone: {school.phone}</span><span>Office: {school.officeHours}</span></div>
   <header class="masthead wrap">
-    <a class="brand" href="/"><span class="crest" aria-hidden="true">NRV</span><span><strong>{school.name}</strong><small>{school.type}, Bhilai</small></span></a>
-    <a class="btn gold" href="/admissions">Admission enquiry</a>
+    <a class="brand" href="/#home"><span class="crest" aria-hidden="true">NRV</span><span><strong>{school.name}</strong><small>{school.type}, Bhilai</small></span></a>
+    <a class="btn gold" href="/#admissions">Admission enquiry</a>
   </header>
+  <div class="navbar">
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav class="menu wrap" id="menu" aria-label="Main">
-    {nav.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+    {nav.map(([id, label]) => <a href={`/#${id}`} data-section={id}>{label}</a>)}
   </nav>
+  </div>
   <main><slot /></main>
-  <div class="strip wrap"><span>Have a question about admission?</span><a class="btn" href="/admissions">Send an enquiry</a></div>
+  <div class="strip wrap"><span>Have a question about admission?</span><a class="btn" href="/#admissions">Send an enquiry</a></div>
   <footer class="wrap">
     <div><strong>{school.name}</strong><br />{school.address}</div>
     <div>Phone: {school.phone}<br />Email: {school.email}</div>
@@ -39,6 +40,28 @@ if (school.showDisclosure) nav.push(['/disclosure', 'Disclosure']);
     </div>
   </footer>
   <script>
+    // Highlight the menu item of the section on screen
+    const bar = document.querySelector<HTMLElement>('.navbar')!;
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.menu a[data-section]')];
+    const mark = () => {
+      const line = bar.offsetHeight + 120;
+      let current = 'home';
+      for (const a of links) {
+        const el = document.getElementById(a.dataset.section!);
+        if (el && el.getBoundingClientRect().top <= line) current = a.dataset.section!;
+      }
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = links[links.length - 1].dataset.section!;
+      links.forEach((a) => a.dataset.section === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    };
+    const size = () => document.documentElement.style.setProperty('--nav-h', `${document.querySelector<HTMLElement>('.navbar')!.offsetHeight}px`);
+    addEventListener('scroll', mark, { passive: true });
+    addEventListener('resize', () => { size(); mark(); });
+    size(); mark();
+    links.forEach((a) => a.addEventListener('click', () => {
+      document.getElementById('menu')!.classList.remove('open');
+      document.querySelector('.menu-toggle')?.setAttribute('aria-expanded', 'false');
+      size();
+    }));
     const toggle = document.querySelector('.menu-toggle');
     toggle?.addEventListener('click', () => {
       const open = document.getElementById('menu')!.classList.toggle('open');

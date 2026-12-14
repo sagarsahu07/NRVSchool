@@ -1,10 +1,3 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import NoticeList from '../components/NoticeList.astro';
+return Astro.redirect('/#notices');
 ---
-<Base title="Notices">
-  <PageHead title="Notices and results" sub="Circulars, holiday list and examination schedule" />
-  <section class="section wrap"><NoticeList /></section>
-  <section class="section wrap tint"><h2>Board results</h2><p>[Class-wise results of the last three years.]</p></section>
-</Base>

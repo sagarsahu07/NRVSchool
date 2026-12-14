@@ -71,3 +71,11 @@ input, select, textarea { display: block; width: 100%; padding: 12px; font: inhe
 footer { background: var(--navy); color: #fff; padding-block: 44px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
 footer a { color: #fff; }
 @media (prefers-reduced-motion: reduce) { .hero-text { animation: none; } .tilt { transition: none; } }
+
+/* One-page scrolling */
+html { scroll-behavior: smooth; }
+.navbar { position: sticky; top: 0; z-index: 10; }
+#home, .screen { scroll-margin-top: var(--nav-h, 54px); }
+.section-title { font-size: clamp(30px, 4vw, 44px); }
+@media (max-width: 720px) { .menu.open { max-height: calc(100vh - 60px); overflow-y: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
